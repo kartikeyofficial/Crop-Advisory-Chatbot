@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface ChatResponse {
   reply: string;
@@ -14,7 +15,7 @@ export interface ChatMessage {
 
 @Injectable({ providedIn: 'root' })
 export class CropService {
-  private baseUrl = 'http://localhost:8080/api/crop';
+  private baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 

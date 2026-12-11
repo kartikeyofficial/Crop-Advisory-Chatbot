@@ -1,31 +1,42 @@
+
 services:
+
   backend:
     build:
-      context: ./crop-advisory-backend
+      context: ./backend
       dockerfile: Dockerfile
-    container_name: crop-advisory-backend
-    ports:
-      - "8080:8080"
-    environment:
-      - DB_PASSWORD=${DB_PASSWORD:-AVNS_YDTCN2eHkP5EawW745z}
-      - AI_API_KEY=${AI_API_KEY:-AQ.Ab8RN6LTucfrgAvOHFbhQTlXi3GME_gkYp8-ZTJm-Jo4p-albQ}
-    restart: unless-stopped
-    networks:
-      - crop-network
 
-  ui:
+    container_name: springboot-backend
+
+    restart: unless-stopped
+
+    env_file:
+      - ./backend/.env
+
+    expose:
+      - "8080"
+
+    networks:
+      - app-network
+
+  frontend:
     build:
-      context: ./crop-advisory-ui
+      context: ./frontend
       dockerfile: Dockerfile
-    container_name: crop-advisory-ui
+
+    container_name: angular-frontend
+
+    restart: unless-stopped
+
     ports:
-      - "4200:80"
+      - "80:80"
+
     depends_on:
       - backend
-    restart: unless-stopped
+
     networks:
-      - crop-network
+      - app-network
 
 networks:
-  crop-network:
+  app-network:
     driver: bridge
