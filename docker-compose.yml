@@ -3,7 +3,7 @@ services:
 
   backend:
     build:
-      context: ./backend
+      context: ./crop-advisory-backend
       dockerfile: Dockerfile
 
     container_name: springboot-backend
@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
 
     env_file:
-      - ./backend/.env
+      - ./crop-advisory-backend/.env
 
     expose:
       - "8080"
@@ -21,7 +21,7 @@ services:
 
   frontend:
     build:
-      context: ./frontend
+      context: ./crop-advisory-ui
       dockerfile: Dockerfile
 
     container_name: angular-frontend
