@@ -14,7 +14,7 @@ export interface ChatMessage {
 
 @Injectable({ providedIn: 'root' })
 export class CropService {
-  private baseUrl = 'http://localhost:8070/api/crop';
+  private baseUrl = 'http://localhost:8080/api/crop';
 
   constructor(private http: HttpClient) {}
 

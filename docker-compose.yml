@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./crop-advisory-backend
+      dockerfile: Dockerfile
+    container_name: crop-advisory-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_PASSWORD=${DB_PASSWORD:-AVNS_YDTCN2eHkP5EawW745z}
+      - AI_API_KEY=${AI_API_KEY:-AQ.Ab8RN6LTucfrgAvOHFbhQTlXi3GME_gkYp8-ZTJm-Jo4p-albQ}
+    restart: unless-stopped
+    networks:
+      - crop-network
+
+  ui:
+    build:
+      context: ./crop-advisory-ui
+      dockerfile: Dockerfile
+    container_name: crop-advisory-ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - crop-network
+
+networks:
+  crop-network:
+    driver: bridge
